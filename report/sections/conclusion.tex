@@ -1,0 +1,10 @@
+\section{Conclusion, Future Work and Code}
+\label{sec:conclusion}
+We measured how a strong pretrained lip-reading model degrades under five visual corruptions and tested whether corruption-augmented partial fine-tuning on GRID, with and without a consistency loss, repairs that degradation.
+Corruption augmentation gives the robustness gain at no cost on clean GRID video; the consistency loss adds nothing on average, and every fine-tuned model is worse than Pretrained on WildVSR.
+
+\paragraph{Limitations and future work.}
+One 8\,GB laptop GPU limited us to partial fine-tuning, a single run per model and evaluation on subsets (200 GRID and 100 WildVSR clips), so small differences between models may be noise; the corruptions are synthetic and applied after mouth cropping, whereas real low-quality video also degrades face detection.
+With more compute we would fine-tune the full model with several seeds, use the full test sets, train on open-vocabulary data, and test on naturally degraded footage.
+
+Code is available at: \url{https://github.com/sriyaneti/cnn_lip_reader}.

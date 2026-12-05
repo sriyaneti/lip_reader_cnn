@@ -1,0 +1,7 @@
+{
+  "step": 250,
+  "val_wer": 0.04666666666666667,
+  "n_val": 300,
+  "decode": "beam",
+  "ckpt": "checkpoints\\aug_corrupt_plus500.pth"
+}

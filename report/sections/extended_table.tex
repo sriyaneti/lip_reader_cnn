@@ -1,0 +1,22 @@
+\begin{table}[h]
+  \centering
+  \caption{WER (\%) of the selected checkpoints (``sel.'', used in the main text) and of the same checkpoints trained for 250 further steps (``+250''; fresh AdamW, peak learning rate $2\times10^{-5}$, 50 warm-up steps, same data settings). The extension was run after the first test results were available and is reported for completeness; Aug FT is extended from its selected step 2,000, the other two from step 2,500.}
+  \label{tab:extended}
+  \small
+  \begin{tabular}{lcccccc}
+    \toprule
+    & \multicolumn{2}{c}{Clean FT} & \multicolumn{2}{c}{Aug FT} & \multicolumn{2}{c}{Ours} \\
+    Condition & sel. & +250 & sel. & +250 & sel. & +250 \\
+    \midrule
+    \multicolumn{7}{l}{\textit{GRID}} \\
+    Clean & 6.9 & 6.8 & 6.9 & 6.8 & 7.6 & 7.8 \\
+    Occlusion 30\% & 52.8 & 51.8 & 15.2 & 14.3 & 13.3 & 13.9 \\
+    Corruption avg. & 14.7 & 14.6 & 9.5 & 9.2 & 9.7 & 9.9 \\
+    \midrule
+    \multicolumn{7}{l}{\textit{WildVSR}} \\
+    Clean & 88.5 & 82.7 & 90.9 & 88.8 & 94.7 & 97.0 \\
+    Occlusion 30\% & 132.5 & 134.1 & 105.4 & 100.2 & 99.5 & 99.1 \\
+    Corruption avg. & 93.8 & 93.3 & 94.5 & 93.0 & 97.3 & 97.2 \\
+    \bottomrule
+  \end{tabular}
+\end{table}

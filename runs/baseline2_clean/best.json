@@ -1,0 +1,7 @@
+{
+  "step": 2500,
+  "val_wer": 0.044444444444444446,
+  "n_val": 300,
+  "decode": "beam",
+  "ckpt": "checkpoints\\baseline2_clean.pth"
+}

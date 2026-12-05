@@ -1,0 +1,43 @@
+\section{Dataset}
+\label{sec:dataset}
+
+\paragraph{GRID.}
+GRID~\cite{cooke2006grid} contains 1,000 sentences from each of 34 speakers recorded frontally in a studio at 25\,fps.
+Video for speaker 21 is unavailable, leaving 33,000 clips of 3\,s (75 frames).
+Every sentence follows the grammar \emph{command, color, preposition, letter, digit, adverb} (e.g. ``place blue at F two now'') over a 51-word vocabulary.
+GRID is distributed on Zenodo under CC BY 4.0.
+As in LipNet~\cite{assael2016lipnet}, speakers 1, 2, 20 and 22 form the test set; we hold out speakers 3 and 4 for validation, giving 27,000 training, 2,000 validation and 4,000 test clips.
+Because of our compute budget (a single 8\,GB laptop GPU), we evaluate on fixed subsets: 200 test clips (50 per test speaker) and 300 validation clips (150 from each of speakers 3 and 4), sampled once with a fixed seed.
+
+\paragraph{WildVSR.}
+WildVSR~\cite{djilali2024wildvsr} is an English test set of 2,854 YouTube clips with an open vocabulary and varied pose, lighting and resolution.
+We use it only for evaluation, to measure whether fine-tuning on GRID's narrow grammar harms general lip reading; we report results on a fixed subset of 100 clips.
+
+\paragraph{Preprocessing.}
+For GRID we follow the Auto-AVSR pipeline~\cite{ma2023autoavsr}: faces are detected and aligned with MediaPipe facial landmarks, and a $96\times96$ grayscale mouth crop is extracted per frame and normalized.
+WildVSR is distributed as pre-cropped $96\times96$ mouth videos at 25\,fps, which we only convert to grayscale.
+GRID transcripts are derived from the clip filenames, which encode the six words, and tokenized with the pretrained SentencePiece vocabulary so the decoder is reused unchanged.
+During training we apply random $88\times88$ crops, horizontal flips and time masking; at test time we use a center $88\times88$ crop.
+
+\paragraph{GRID-C and WildVSR-C.}
+Following ImageNet-C~\cite{hendrycks2019benchmarking}, we build corrupted copies of the evaluation sets by applying five corruptions at two severities to the mouth crops (Table~\ref{tab:corruptions}).
+Low resolution, our main corruption, downsamples each frame and upsamples it back to the original size.
+The same corruptions are applied on the fly during fine-tuning with probability $p=0.5$ per clip.
+
+\begin{table}[h]
+  \centering
+  \caption{Corruptions and severities used for GRID-C and WildVSR-C.}
+  \label{tab:corruptions}
+  \small
+  \begin{tabular}{lll}
+    \toprule
+    Corruption & Severity 1 & Severity 2 \\
+    \midrule
+    Low resolution (downsample) & $\times4$ & $\times8$ \\
+    Gaussian blur (kernel size) & 3 & 7 \\
+    JPEG compression (quality) & 20 & 8 \\
+    Frame drop (prob., repeat previous frame) & 0.2 & 0.4 \\
+    Occlusion (box, \% of frame) & 15\% & 30\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}

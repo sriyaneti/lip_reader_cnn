@@ -1,0 +1,20 @@
+\section{Related work}
+\label{sec:related}
+
+\paragraph{Lip reading.}
+LipNet~\cite{assael2016lipnet} was the first end-to-end sentence-level lip reader, trained from scratch with a CTC loss~\cite{graves2006ctc} on GRID~\cite{cooke2006grid}; Chung et~al.~\cite{chung2017lip} moved VSR to unconstrained broadcast sentences.
+Current state-of-the-art models pair a ResNet-18~\cite{he2016deep} front-end with a Conformer~\cite{gulati2020conformer} encoder and a Transformer~\cite{vaswani2017attention} decoder trained with a hybrid CTC/attention loss~\cite{ma2022visual}.
+Auto-AVSR~\cite{ma2023autoavsr} scales this recipe with automatically transcribed data and releases the LRS3~\cite{afouras2018lrs3} visual-only checkpoint we start from; self-supervised pre-training such as AV-HuBERT~\cite{shi2022avhubert} is an alternative.
+
+\paragraph{Datasets and generalization.}
+GRID~\cite{cooke2006grid} offers studio-quality, frontal video with a fixed six-word grammar, while LRS3~\cite{afouras2018lrs3} contains TED talks with an open vocabulary.
+Djilali et~al.~\cite{djilali2024wildvsr} showed that models tuned on LRS3 lose substantial accuracy on WildVSR, a more diverse test set built with a similar pipeline.
+
+\paragraph{Robustness to visual corruption.}
+Hendrycks and Dietterich~\cite{hendrycks2019benchmarking} established the corruption-benchmark protocol (ImageNet-C): fixed corruption types at several severities, applied only at test time.
+Bear et~al.~\cite{bear2014resolution} studied how reducing image resolution limits visual speech recognition.
+For audio-visual recognition, Hong et~al.~\cite{hong2023watch} model visual corruptions such as occlusion and noise during training and learn to down-weight an unreliable visual stream.
+
+\paragraph{Our work.}
+Prior VSR work mostly reports clean accuracy or, as in~\cite{hong2023watch}, relies on audio to compensate for corrupted video.
+Building on partial fine-tuning of pretrained features~\cite{yosinski2014transferable}, we apply an ImageNet-C-style protocol to a \emph{visual-only} pretrained model on two domains (GRID and WildVSR), with low resolution as the main corruption, and test whether partial fine-tuning with corruption augmentation and a clean--corrupted consistency loss improves robustness without hurting out-of-domain performance.

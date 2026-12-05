@@ -1,0 +1,57 @@
+\appendix
+\section{Appendix}
+\label{sec:appendix}
+
+\subsection{Hyperparameters}
+\label{sec:hyperparams}
+All three fine-tuning runs share the settings in Table~\ref{tab:hparams}; they differ only in the corruption probability $p$ and the consistency weight $\beta$.
+The consistency weight was not tuned; with $\beta=0.15$ the consistency term grows from about 20\% of the training loss at the start to about half of it by the end of training.
+AdamW betas and weight decay follow the Auto-AVSR recipe~\cite{ma2023autoavsr}; the peak learning rate is ten times lower than its $10^{-3}$ because we start from a converged model.
+No hyperparameter search was run: all values were fixed in advance, and the validation set was used only to select the checkpoint.
+Training uses 2,997 GRID clips (111 from each of the 27 training speakers).
+Every 500 steps we decode 300 clips of the validation speakers (s3, s4) with the test-time beam search and keep the checkpoint with the lowest clean WER (Table~\ref{tab:runs}).
+
+\begin{table}[h]
+  \centering
+  \caption{Fine-tuning hyperparameters, shared by Clean FT, Aug FT and Ours.}
+  \label{tab:hparams}
+  \small
+  \begin{tabular}{ll}
+    \toprule
+    Optimizer & AdamW, $\beta_1=0.9$, $\beta_2=0.98$, weight decay 0.03, gradient-norm clip 10 \\
+    Learning rate & peak $10^{-4}$; 200 linear warm-up steps, then cosine decay to $10^{-6}$ \\
+    Batch & 8 clips $\times$ 4 accumulation steps = 32 clips per optimizer step \\
+    Steps & 2,500 optimizer steps ($\approx$27 epochs), bfloat16 autocast, seed 0 \\
+    Trainable & front-end, projection, top $k=3$ Conformer blocks, final LayerNorm (54.2M) \\
+    Augmentation & random crop, flip ($p=0.5$), time mask; corruption $p=0$ (Clean FT) or $0.5$ \\
+    Consistency & $\beta=0$ (Clean FT, Aug FT), $\beta=0.15$ (Ours; ${\approx}20\%$ of the initial loss) \\
+    Validation & beam 5 (decoder 0.9 / CTC 0.1), 300 clips from s3, s4, every 500 steps \\
+    Hardware & one NVIDIA RTX 5060 Laptop GPU (8\,GB) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[h]
+  \centering
+  \caption{Per-run cost and model selection. Minutes are wall-clock time including validation; validation WER is clean WER on the 300 validation clips at the selected step.}
+  \label{tab:runs}
+  \small
+  \begin{tabular}{lccccc}
+    \toprule
+    Run & s/step & Peak memory & Minutes & Best val.\ WER & Selected step \\
+    \midrule
+    Clean FT & 0.76 & 4.0\,GiB & 52.9 & 4.44\% & 2,500 \\
+    Aug FT & 0.76 & 4.0\,GiB & 52.7 & 4.72\% & 2,000 \\
+    Ours & 1.03 & 4.1\,GiB & 76.6 & 4.67\% & 2,500 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Full results}
+\label{sec:fullresults}
+\input{sections/extended_table}
+\input{sections/results_table_full}
+\input{sections/significance_table}
+\input{sections/slot_table}
+\input{sections/confusion_table}
+\input{sections/examples_table}

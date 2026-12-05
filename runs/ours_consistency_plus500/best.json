@@ -1,0 +1,7 @@
+{
+  "step": 250,
+  "val_wer": 0.04611111111111111,
+  "n_val": 300,
+  "decode": "beam",
+  "ckpt": "checkpoints\\ours_consistency_plus500.pth"
+}

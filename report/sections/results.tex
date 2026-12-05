@@ -1,0 +1,31 @@
+% Prose numbers are macros from sections/numbers.tex (regenerate with src/make_report_assets.py).
+% Sentences marked CHECK-DIRECTION assume an outcome; re-read them once all results are in.
+\subsection{Results}
+\label{sec:results}
+
+\input{sections/results_table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/wer_by_corruption.pdf}
+  \caption{WER per test condition on GRID (left) and WildVSR (right) for the pretrained model,
+  clean fine-tuning, corruption augmentation and our consistency-regularized fine-tuning.}
+  \label{fig:wer_by_corruption}
+\end{figure}
+
+Table~\ref{tab:results} and Figure~\ref{fig:wer_by_corruption} report WER on clean and corrupted test video.
+
+\paragraph{Pretrained model.}
+Zero-shot, the pretrained model reaches \bOneWildClean\% WER on clean WildVSR.
+Its WER rises to \bOneWildAvg\% averaged over the ten corrupted conditions, but unevenly: mild blur barely changes WER (\bOneWildBlurMild\%), low resolution raises it to \bOneWildLowresMild\% at $\times$4 and \bOneWildLowresSevere\% at $\times$8, and occluding 30\% of the mouth crop pushes WER above 100\% (\bOneWildOcclSevere\%; insertions also count as errors).
+On GRID the same model fails even on clean video (\bOneGridClean\% WER; \bOneGridAvg\% corruption average).
+Every word position is near or below chance except the digit (17.5\% vs.\ 10\%; Table~\ref{tab:slots}): it outputs open-vocabulary words, not GRID's.
+
+\paragraph{Fine-tuned models on GRID.}
+On the unseen test speakers, clean WER is \bTwoGridClean\%, \augGridClean\% and \oursGridClean\% for Clean FT, Aug FT and Ours, and corruption-average WER is \bTwoGridAvg\%, \augGridAvg\% and \oursGridAvg\%.
+Augmentation changes the corruption average by \augGridAvgDiffCft{} points relative to Clean FT (95\% CI $[-5.9,-4.5]$, paired bootstrap, Table~\ref{tab:significance}), mostly through 30\% occlusion (\bTwoGridOcclSevere\% $\to$ \augGridOcclSevere\%), at no cost on clean video.
+The consistency loss does not add to this: Ours differs from Aug FT by \oursGridAvgDiffAug{} points on the corruption average (95\% CI $[-0.4,0.7]$) and is better only under 30\% occlusion (\augGridOcclSevere\% $\to$ \oursGridOcclSevere\%, CI $[-3.7,-0.3]$).
+
+\paragraph{Generalization to WildVSR.}
+GRID fine-tuning costs open-vocabulary accuracy even though the decoder is frozen: relative to Pretrained, clean WildVSR WER changes by \bTwoWildCleanDiffPre{}, \augWildCleanDiffPre{} and \oursWildCleanDiffPre{} points and the corruption average by \bTwoWildAvgDiffPre{}, \augWildAvgDiffPre{} and \oursWildAvgDiffPre{} points for Clean FT, Aug FT and Ours.
+Augmentation does not help there, Ours is worse than Clean FT on the corruption average (CI $[0.7,6.2]$), and Clean FT's outputs drift to GRID words (``bin \dots\ g zero''; Table~\ref{tab:examples}).

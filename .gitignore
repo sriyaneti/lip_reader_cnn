@@ -1,0 +1,20 @@
+# Local project instructions (not committed)
+instructions/
+.DS_Store
+data/*
+!data/README.md
+.venv/
+
+# Claude local files
+CLAUDE.local.md
+CLAUDE.md
+.claude/
+
+# Local env, third-party code, caches, weights
+third_party/
+.cache/
+checkpoints/
+results/*.csv
+results/*.md
+results/*.png
+final-report/

@@ -1,0 +1,19 @@
+\subsection{Experimental setup}
+\label{sec:setup}
+
+\paragraph{Models compared.}
+We evaluate four models with the same architecture and decoding settings:
+(1)~\emph{Pretrained}, the released Auto-AVSR LRS3 visual-only checkpoint~\cite{ma2023autoavsr} with no further training;
+(2)~\emph{Clean FT}, the same checkpoint fine-tuned on clean GRID;
+(3)~\emph{Aug FT}, fine-tuned on GRID with the corruption augmentation of Section~\ref{sec:methods}; and
+(4)~\emph{Ours}, Aug FT plus the consistency loss.
+Aug FT isolates the consistency loss from augmentation.
+
+\paragraph{Evaluation data.}
+We use the fixed test subsets of Section~\ref{sec:dataset} (200 GRID clips from unseen speakers, 100 WildVSR clips), each evaluated clean and under all ten corruption--severity combinations.
+Random occlusion positions and dropped frames are seeded per clip and condition, so all models see identical corrupted frames.
+
+\paragraph{Metric and decoding.}
+We report word error rate, $\text{WER} = (S + D + I)/N$ (word substitutions, deletions and insertions over $N$ reference words), pooled over the clips of a condition; ``Corruption avg.'' is the mean over the ten corrupted conditions.
+We decode with beam search (beam 5, $0.9$ attention and $0.1$ CTC score) and no external language model, so results reflect only what the model reads from the lips.
+Fine-tuned models are selected by clean WER on the validation speakers.

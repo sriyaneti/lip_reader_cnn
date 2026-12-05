@@ -1,0 +1,13 @@
+# Python 3.11. On the RTX 5060 install torch first from the cu128 index:
+#   pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu128
+torch
+torchvision
+torchaudio
+numpy==1.26.4
+opencv-python<4.12
+mediapipe==0.10.21   # newer versions drop mp.solutions, which auto_avsr's detector needs
+scikit-image
+jiwer
+sentencepiece
+tqdm
+gdown

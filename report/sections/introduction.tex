@@ -1,0 +1,15 @@
+\section{Introduction}
+Visual speech recognition (VSR), or lip reading, transcribes speech from silent video of a speaker's mouth.
+It is useful wherever audio is missing or unreliable: noisy environments, privacy-sensitive settings, surveillance footage, and assistive technology for people with hearing or speech impairments.
+Recent models built on large pretrained encoders now reach low word error rates (WER) on curated benchmarks such as LRS3~\cite{afouras2018lrs3,ma2023autoavsr}.
+However, real deployment video is rarely curated: it is blurred by motion or defocus, captured at low resolution, compressed, partly occluded by hands or microphones, and subject to dropped frames.
+Models tuned to a benchmark can also degrade sharply on fresh in-the-wild data, as shown by the WildVSR test set~\cite{djilali2024wildvsr}.
+Robustness to such distribution shift is therefore a key obstacle between benchmark accuracy and practical lip reading.
+
+Our goal is to measure and improve the robustness of a strong pretrained VSR model to common visual corruptions.
+The input to our system is a video of a speaker's cropped mouth region (88$\times$88 grayscale frames at 25\,fps); a ResNet-18 front-end and Conformer encoder~\cite{gulati2020conformer} with a Transformer decoder~\cite{vaswani2017attention} output the spoken sentence as a sequence of subword tokens.
+We start from the Auto-AVSR visual-only model pretrained on LRS3~\cite{ma2023autoavsr} and fine-tune it on the GRID corpus~\cite{cooke2006grid}.
+Our key idea is to expose the model during fine-tuning to synthetic corruptions (Gaussian blur, low resolution, occlusion, frame drop and JPEG compression), one per clip with probability $0.5$, in the spirit of corruption benchmarks for image classification~\cite{hendrycks2019benchmarking}.
+On top of this augmentation we add a consistency loss that pulls the encoder representation of each corrupted clip toward the representation of its own clean version.
+We compare against three baselines: the pretrained model applied zero-shot (Pretrained), the same model fine-tuned on clean GRID (Clean FT), and fine-tuning with corruption augmentation alone (Aug FT).
+We evaluate WER on held-out GRID speakers, a corrupted version of that test set (GRID-C), WildVSR, and a corrupted WildVSR (WildVSR-C), which lets us ask both whether augmentation improves robustness and whether fine-tuning on the small-vocabulary GRID corpus harms generalization to unconstrained speech.
