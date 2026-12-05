@@ -6,7 +6,7 @@ The datasets are too large for GitHub (~13 GB), so they are **not tracked in git
 
 All data (and the fine-tuned checkpoints) are stored in Google Drive:
 
-**https://drive.google.com/drive/folders/1aLOBgWQLwZZvdoNuCamr7eMC3wuNnrFw?usp=sharing**
+**https://drive.google.com/drive/folders/1-QR5yjxVZV3gf0vJnYPXJjFQjs6QEJeS?usp=sharing**
 
 Download the folder contents and place them in this `data/` directory so the layout matches below.
 
